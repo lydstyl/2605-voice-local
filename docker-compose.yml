@@ -1,0 +1,24 @@
+services:
+  voice-local:
+    build: .
+    container_name: voice-local
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - whisper_models:/root/.cache/huggingface
+      - ./app:/app/app:ro
+      - ./static:/app/static:ro
+    environment:
+      - WHISPER_MODEL=${WHISPER_MODEL:-tiny}
+      - LLM_API_URL=${LLM_API_URL:-http://host.docker.internal:8080/v1/chat/completions}
+      - LLM_MODEL=${LLM_MODEL:-qwen3.6}
+      - LLM_API_KEY=${LLM_API_KEY:-not-needed}
+      - TTS_VOICE=${TTS_VOICE:-fr-FR-HenriNeural}
+      - TTS_PROVIDER=${TTS_PROVIDER:-edge}
+      - PYTHONUNBUFFERED=1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  whisper_models:

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local AI — Assistant vocal local</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <meta name="theme-color" content="#0d0d0f" />
+</head>
+<body>
+  <header>
+    <h1>Local AI</h1>
+    <p>Assistant vocal 100% local</p>
+  </header>
+
+  <div id="conn-label">
+    <span id="conn-dot"></span>
+    <span id="conn-label-text">Connexion...</span>
+  </div>
+
+  <button id="btn-mic" aria-label="Appuyer pour parler">🎙️</button>
+
+  <div id="status">Connexion en cours...</div>
+
+  <div id="conversation" role="log" aria-live="polite"></div>
+
+  <footer>Whisper · Local AI · Edge TTS — zéro cloud</footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
